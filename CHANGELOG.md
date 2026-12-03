@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.0](https://github.com/TerraNext-Dev/terraform-aws-opennext/compare/v3.3.1...v3.4.0) (2026-12-03)
+
+
+### Features
+
+* variable to set the minimum TLS protocol version ([#94](https://github.com/TerraNext-Dev/terraform-aws-opennext/issues/94)) ([1491352](https://github.com/TerraNext-Dev/terraform-aws-opennext/commit/14913526d0379a880ec46ca7901d39942fd47467))
+
+
+### Bug Fixes
+
+* removed CF invalidation action for OpenTofu users ([#96](https://github.com/TerraNext-Dev/terraform-aws-opennext/issues/96)) ([31874c0](https://github.com/TerraNext-Dev/terraform-aws-opennext/commit/31874c00de58b0660fea3391478b2fee30741485))
+
 ## [3.3.1](https://github.com/TerraNext-Dev/terraform-aws-opennext/compare/v3.3.0...v3.3.1) (2026-11-26)
 
 
