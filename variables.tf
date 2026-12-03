@@ -99,6 +99,12 @@ variable "cdn_price_class" {
   }
 }
 
+variable "cdn_minimum_protocol_version" {
+  type        = string
+  description = "The minimum TLS protocol version CloudFront uses to communicate with viewers. Older viewers may fail to connect if this is set too high."
+  default     = "TLSv1.3_2025"
+}
+
 variable "waf_arn" {
   description = "The ARN of the WAF to use for the CloudFront distribution."
   type        = string

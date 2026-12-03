@@ -78,31 +78,32 @@ TerraNext provides full coverage of the [OpenNext recommended AWS architecture](
 
 ### CDN
 
-| Name                                       | Type                                      | Default            | Description                                                                                       |
-| ------------------------------------------ | ----------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| `cdn_price_class`                          | `string`                                  | `"PriceClass_All"` | CloudFront price class. Valid values: `PriceClass_100`, `PriceClass_200`, `PriceClass_All`        |
-| `waf_arn`                                  | `string`                                  | `null`             | ARN of a WAF WebACL to associate with the CloudFront distribution                                 |
-| `static_paths`                             | `list(string)`                            | `[]`               | Static asset paths to cache via CloudFront                                                        |
-| `cdn_custom_headers`                       | `list(object({header, override, value}))` | `[]`               | Custom headers to add to the CloudFront response headers policy                                   |
-| `cdn_cors`                                 | `object`                                  | See below          | CORS configuration for the CloudFront distribution                                                |
-| `cdn_hsts`                                 | `object`                                  | See below          | HSTS configuration for the CloudFront distribution                                                |
-| `cdn_origin_request_policy`                | `object`                                  | `null`             | Custom origin request policy. When `null`, the managed `AllViewerExceptHostHeader` policy is used |
-| `cdn_cache_policy`                         | `object`                                  | See below          | Cache policy configuration for the CloudFront distribution                                        |
-| `cdn_geo_restriction`                      | `object({restriction_type, locations})`   | No restriction     | Georestriction configuration for the CloudFront distribution                                      |
-| `cdn_remove_headers`                       | `object({items})`                         | `{items = []}`     | Response header removal configuration for the CloudFront distribution                             |
-| `cdn_create_invalidation_after_deployment` | `bool`                                    | `true`             | Whether to create a CloudFront invalidation for all paths after deployment                        |
+| Name                                       | Type                                      | Default            | Description                                                                                                                 |
+| ------------------------------------------ | ----------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `cdn_price_class`                          | `string`                                  | `"PriceClass_All"` | CloudFront price class. Valid values: `PriceClass_100`, `PriceClass_200`, `PriceClass_All`                                  |
+| `cdn_minimum_protocol_version`             | `string`                                  | `"TLSv1.3_2025"`   | Minimum TLS protocol version CloudFront accepts from viewers (e.g. `TLSv1.2_2021`)                                          |
+| `waf_arn`                                  | `string`                                  | `null`             | ARN of a WAF WebACL to associate with the CloudFront distribution                                                           |
+| `static_paths`                             | `list(string)`                            | `[]`               | Static asset paths to cache via CloudFront                                                                                  |
+| `cdn_custom_headers`                       | `list(object({header, override, value}))` | `[]`               | Custom headers to add to the CloudFront response headers policy                                                             |
+| `cdn_cors`                                 | `object`                                  | See below          | CORS configuration for the CloudFront distribution                                                                          |
+| `cdn_hsts`                                 | `object`                                  | See below          | HSTS configuration for the CloudFront distribution                                                                          |
+| `cdn_origin_request_policy`                | `object`                                  | `null`             | Custom origin request policy. When `null`, the managed `AllViewerExceptHostHeader` policy is used                           |
+| `cdn_cache_policy`                         | `object`                                  | See below          | Cache policy configuration for the CloudFront distribution                                                                  |
+| `cdn_geo_restriction`                      | `object({restriction_type, locations})`   | No restriction     | Georestriction configuration for the CloudFront distribution                                                                |
+| `cdn_remove_headers`                       | `object({items})`                         | `{items = []}`     | Response header removal configuration for the CloudFront distribution                                                       |
+| `cdn_create_invalidation_after_deployment` | `bool`                                    | `true`             | Whether to create a CloudFront invalidation for all paths after deployment. On OpenTofu this runs the `aws` CLI (see below) |
 
 ### Lambda Functions
 
-| Name                                                 | Type                                         | Default | Description                                                                         |
-| ---------------------------------------------------- | -------------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
-| `server_streaming`                                   | `bool`                                       | `false` | Enable response streaming on the server function for faster TTFB                    |
-| `server_environment_variables`                       | `map(string)`                                | `{}`    | Additional environment variables for the server Lambda function                     |
-| `server_memory_size`                                 | `number`                                     | `512`   | Memory size (in MB) for the server Lambda function                                  |
-| `image_optimization_memory_size`                     | `number`                                     | `1536`  | Memory size (in MB) for the image optimization function                             |
-| `server_iam_execution_policy_statements`             | `list(object({effect, actions, resources}))` | `[]`    | Additional IAM policy statements for the server function execution role             |
-| `image_optimization_iam_execution_policy_statements` | `list(object({effect, actions, resources}))` | `[]`    | Additional IAM policy statements for the image optimization function execution role |
-| `warmer_function_enabled`                            | `bool`                                       | `true`  | Whether to create a warmer function to reduce cold starts                           |
+| Name                                                 | Type                                         | Default | Description                                                                                                                                                                                                                       |
+| ---------------------------------------------------- | -------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server_streaming`                                   | `bool`                                       | `false` | Enable response streaming on the server function for faster TTFB                                                                                                                                                                  |
+| `server_environment_variables`                       | `map(string)`                                | `{}`    | Additional environment variables for the server Lambda function                                                                                                                                                                   |
+| `server_memory_size`                                 | `number`                                     | `512`   | Memory size (in MB) for the server Lambda function                                                                                                                                                                                |
+| `image_optimization_memory_size`                     | `number`                                     | `1536`  | Memory size (in MB) for the image optimization function                                                                                                                                                                           |
+| `server_iam_execution_policy_statements`             | `list(object({effect, actions, resources}))` | `[]`    | Additional IAM policy statements for the server function execution role                                                                                                                                                           |
+| `image_optimization_iam_execution_policy_statements` | `list(object({effect, actions, resources}))` | `[]`    | Additional IAM policy statements for the image optimization function execution role                                                                                                                                               |
+| `warmer_function_enabled`                            | `bool`                                       | `true`  | Whether to create a warmer function to reduce cold starts                                                                                                                                                                         |
 | `create_function_url_permissions`                    | `bool`                                       | `true`  | Whether to create explicit `aws_lambda_permission` resources for function URLs. Set to `false` to avoid `ResourceConflictException` on fresh deployments when `authorization_type = "NONE"` (AWS auto-creates these permissions). |
 
 ### Assets (S3)
@@ -151,6 +152,10 @@ CloudFront automatically serves both `example.com` and `www.example.com`, redire
    - `/_next/image` goes to the Image Optimization Lambda
    - Everything else goes to the Server Lambda (your Next.js runtime)
 5. ISR revalidation requests are queued in SQS FIFO and processed by the Revalidation Lambda
+
+## OpenTofu
+
+Because OpenTofu does not support Terraform actions, if you have the `cdn_create_invalidation_after_deployment` variable set to `true`, TerraNext will run the `aws cloudfront create-invalidation` command after deployment. This requires you to have the AWS CLI installed and configured on your machine. If the CLI is not found on `PATH`, the plan fails before any resources are changed; set `cdn_create_invalidation_after_deployment = false` to skip invalidation.
 
 ## Streaming
 
