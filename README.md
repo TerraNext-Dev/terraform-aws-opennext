@@ -81,6 +81,7 @@ TerraNext provides full coverage of the [OpenNext recommended AWS architecture](
 | Name                                       | Type                                      | Default            | Description                                                                                       |
 | ------------------------------------------ | ----------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
 | `cdn_price_class`                          | `string`                                  | `"PriceClass_All"` | CloudFront price class. Valid values: `PriceClass_100`, `PriceClass_200`, `PriceClass_All`        |
+| `cdn_minimum_protocol_version` | `string` | `"TLSv1.3_2025"` | Minimum TLS protocol version CloudFront accepts from viewers (e.g. `TLSv1.2_2021`) |
 | `waf_arn`                                  | `string`                                  | `null`             | ARN of a WAF WebACL to associate with the CloudFront distribution                                 |
 | `static_paths`                             | `list(string)`                            | `[]`               | Static asset paths to cache via CloudFront                                                        |
 | `cdn_custom_headers`                       | `list(object({header, override, value}))` | `[]`               | Custom headers to add to the CloudFront response headers policy                                   |
